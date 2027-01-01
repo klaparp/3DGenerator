@@ -1,0 +1,90 @@
+3D GENERATOR, PORTABEL TESTVERSION FÖR WINDOWS
+
+Kräver: Windows 10/11 (64-bitars), Nvidia-kort, gärna 4 GB grafikminne eller mer,
+        16 GB RAM (gärna 32) och 21 GB ledig SSD-disk.
+        Tecknad bild på egen GPU: ytterligare 35 GB ledig SSD-disk.
+
+STARTA
+1. Packa upp hela zip-filen till en kort sökväg, till exempel C:\3D.
+2. Dubbelklicka på Start.bat. Om Windows varnar: Mer information > Kör ändå.
+   Första starten laddar ner cirka 4 GB program.
+3. Webbläsaren öppnas. Lägg in en bild, välj "Hel figur (din GPU)" och
+   klicka på Skapa 3D-modell. Första gången laddas ytterligare cirka 2 GB AI-filer ner.
+   (TripoSR är förvald och klarar kort med 4 GB. TripoSG under "3D-motor" ger
+   fler detaljer men kräver minst 6 GB och laddar ner 8 GB.)
+4. Ladda ner 3MF och öppna den i Bambu Studio.
+
+BRA ATT VETA
+- Hund: välj "Bygg hel figur" och sedan Hund. Välj en pose eller dra i lederna.
+- Under 3D-modellen kan du måla modellen för hand och välja utskriftsinställningar
+  som följer med i 3MF-filen. En figur som springer eller hoppar kan få en pelare
+  från bottenplattan upp till kroppen. Delar i luften behöver ändå stöd.
+- Färger i Bambu Studio: följer utskriftsinställningar med blir färgerna filament
+  1, 2, 3 och så vidare, i samma ordning som på sidan. Välj kulörerna i Bambu
+  Studio. Utan inställningar visas en dialog för färgerna: tryck inte på Skip.
+- Allt ligger i den här mappen. Inget installeras i Windows. Avinstallera genom
+  att stänga fönstret och radera mappen.
+- Bilden skickas inte till någon när du använder din GPU. Programmet nås från
+  datorer och mobiler i samma nätverk (se nedan).
+- Stäng spel och tunga program medan modellen räknas.
+- Bäst resultat ger en hel figur mot enkel bakgrund.
+- Bygg hel figur (steg 2): dra i streckgubben, välj kläder, kroppsform och stil
+  och klicka på "Klar, bygg figuren". Passar när bilden bara visar ett huvud.
+- Färgen kommer från bilden. Med "Rita även baksidan" ritar datorn figuren
+  bakifrån också. Det tar ungefär dubbelt så lång tid första gången per bild.
+  Bocka ur "Färglägg från bilden" för en enfärgad modell.
+- Tecknad bild (steg 2) räknas också på din GPU och är valfri. Den ger ofta en
+  bättre modell än ett foto: jämnt ljus, tydliga former och enkel bakgrund.
+  Första gången laddas 32 GB AI-filer ner.
+- AI-modellen för tecknad bild (Qwen-Image-2.1-Turbo) får bara användas för
+  icke-kommersiellt bruk.
+- Basen (plattan) får en egen färg i färgutskrifter, så den kan skrivas i ett
+  eget filament. I enfärgat läge delar den modellens färg.
+- "Text på basen" sätter en upphöjd skylt på basens framsida, som på en pokal.
+  Kräver en bottenplatta och får en egen kontrastfärg i färgutskrifter. En
+  fyrkantig bas ger renast resultat; en rund bas skriver på ett plant tangentplan.
+
+UPPDATERA
+Från 0.7.0: programmet söker själv vid start och var 12:e timme. Finns en ny
+version visas en rad högst upp på sidan. Klicka på Uppdatera. Programmet startar
+om i ett nytt svart fönster och sidan laddas om. Bilder och AI-filer ligger kvar.
+Sökningen skickar inga uppgifter om dig eller dina bilder. Varje uppdatering är
+signerad och installeras bara om signaturen stämmer.
+
+Från en äldre version, eller om knappen inte fungerar: stäng det svarta fönstret,
+packa upp den nya zip-filen över den gamla mappen och välj att ersätta filerna.
+
+MOLNTJÄNSTER (VALFRITT)
+Under Inställningar kan du lägga in egna nycklar till OpenRouter, Grok,
+Cloudflare och Hugging Face. Väljer du en sådan tjänst skickas bilden dit. Några
+av dem kostar pengar: sätt en kostnadsgräns hos tjänsten. Nycklarna sparas bara i
+mappen data. Hugging Face är gratis men drivs av andra: undvik privata bilder.
+
+STATISTIK
+Programmet registrerar sig hos Klåparps licensserver och skickar
+användningsstatistik, så att vi ser hur det används och kan förbättra det.
+Det som skickas är bara ANTAL, versioner och grafikkort (hur många projekt,
+bilder, modeller och utskrifter, vilka stilar och motorer, fel och tider).
+INGA bilder, ingenting du skriver, inga nycklar och inga filer skickas eller
+loggas någonsin. Du ser installationens id och det här under Inställningar.
+Stäng av det genom att sätta TELEMETRY=0 i fönstret innan du kör Start.bat.
+
+ANVÄND FRÅN EN ANNAN DATOR ELLER MOBILEN
+Programmet svarar på andra datorer och mobiler i samma nätverk. När det
+startar står adressen i det svarta fönstret ("På nätverket: http://..."); öppna
+den i webbläsaren på telefonen. Första gången frågar Windows-brandväggen om
+programmet får släppas igenom - svara ja för privata nätverk. Det finns ingen
+inloggning, så alla i nätverket kan använda det; vill du stänga det, välj
+"Begränsa till den här datorn" under Inställningar (gäller efter omstart).
+Lägg det ALDRIG ut mot internet.
+
+LADDA NER ALLT I FÖRVÄG
+På kort med 4 GB görs tecknade bilder i ett långsammare sparläge med mindre
+bilder, och TripoSG visas inte. Det som kortet inte klarar laddas inte ner.
+Under Inställningar finns "Ladda ner allt i förväg". AI-filerna (flera GB) hämtas
+annars första gången du gör en tecknad bild eller en figur; med knappen tar du
+det på en gång så att första jobbet går direkt. Starta inget jobb under tiden.
+
+OM NÅGOT GÅR FEL
+Skicka filen logs\app.log. Den innehåller tider, minnesanvändning och fel,
+men inte dina bilder.

@@ -1,0 +1,14 @@
+TripoSR
+Copyright (c) 2024 Tripo AI & Stability AI, MIT License (see LICENSE)
+Source: https://github.com/VAST-AI-Research/TripoSR (commit 107cefdc244c39106fa830359024f6a2f1c78871)
+
+model.py is a condensed rewrite, for inference only, of tsr/system.py, tsr/models/{tokenizers,transformer,
+network_utils.py,nerf_renderer.py}. The parameter names are kept, so the published weights load unchanged.
+
+The transformer blocks in TripoSR are adapted from Hugging Face Diffusers, Copyright 2023 The HuggingFace Team,
+Apache License 2.0 (https://github.com/huggingface/diffusers).
+
+The picture encoder is the Vision Transformer of DINO ViT-B/16 (facebook/dino-vitb16, Apache License 2.0); its
+weights are part of the TripoSR checkpoint.
+
+Not included: torchmcubes, rembg, the texture baking and the demo code.

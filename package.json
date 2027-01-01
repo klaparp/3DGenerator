@@ -1,0 +1,25 @@
+{
+  "name": "3d-generator",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "pnpm --filter ./web build",
+    "test": "node scripts/test.mjs",
+    "test:web": "pnpm --filter ./web test",
+    "test:server": "cd server && uv run pytest -n 4 -W ignore",
+    "lint": "cd server && uv run ruff check . && uv run ruff format --check .",
+    "typecheck": "pnpm --filter ./web typecheck",
+    "e2e": "node scripts/e2e.mjs",
+    "demo": "node scripts/demo.mjs",
+    "lan:check": "node scripts/lan-render-check.mjs",
+    "deploy:myserver": "bash scripts/deploy.sh",
+    "package:windows": "pnpm build && python3 scripts/package_windows.py",
+    "publish:windows": "pnpm build && server/.venv/bin/python scripts/publish_release.py"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

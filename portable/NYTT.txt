@@ -1,0 +1,63 @@
+0.9.0
+- Hund: "Bygg hel figur" klarar nu även hundar. Dra i hundens leder eller välj
+  en färdig pose, och välj kropp, öron, svans, päls och kläder.
+- Större huvuden, Manlig/Kvinnlig och fler val för ansikte och kropp.
+- Måla modellen: en egen sida där du målar 3D-modellen med mus eller finger.
+- Utskriftsinställningar (väggar, fyllning, lagerhöjd, stöd) kan följa med i
+  3MF-filen till Bambu Studio.
+- Pelare från bottenplattan upp till figuren, för figurer som springer eller
+  hoppar och knappt nuddar plattan.
+- Molntjänster som tillval, med egen nyckel under Inställningar: Muse, Grok och
+  Cloudflare för bilder och Hugging Face för 3D. Då skickas bilden till den
+  tjänst du väljer. Utan nyckel fungerar allt på eget grafikkort som förut.
+  Grok, Cloudflare och Hugging Face är ännu inte provade på riktigt.
+- Första starten efter uppdateringen laddar ner några små programpaket.
+
+0.8.9
+- Testläge: tecknade bilder på eget grafikkort med 4 GB minne. Bilden blir
+  768 punkter och tar längre tid. Första gången hämtas 32 GB, och cirka 35 GB
+  ledig disk behövs. Läget är ännu inte provat på ett riktigt 4 GB-kort: skicka
+  logs\app.log om det inte fungerar.
+- Ett gammalt felmeddelande om grafikminnet visas inte längre när tecknade
+  bilder ändå är avstängda.
+
+0.8.8
+- Stilarna och deras exempelbilder går nu att bläddra bland även på datorer
+  med lite grafikminne och utan OpenRouter-nyckel. Programmet förklarar varför
+  det inte kan göra tecknade bilder där. 3D-modellen görs som vanligt.
+
+0.8.7
+- Listan "Stil" visar nu en exempelbild för den stil du pekar på, och små
+  bilder på raderna. "Virkad docka" och "Egen stil" har ingen bild ännu.
+
+0.8.6
+- Grafikkort i RTX 50-serien fungerar nu. Tidigare misslyckades alla jobb på
+  dem. Första starten efter uppdateringen laddar ner några GB och tar längre tid.
+
+0.8.5
+- Ny snabbare och lättare 3D-motor (TripoSR) som standard. Den behöver mindre
+  grafikminne och mindre nedladdning. Fota i ögonhöjd: en bild tagen ovanifrån
+  ger en framåtlutad figur. Den tidigare motorn (TripoSG) går att välja på kort
+  med minst cirka 5 GB.
+- Kort med lite grafikminne (till exempel 4 GB) visar inte det de inte klarar,
+  och laddar inte ner det.
+
+0.8.4
+- Nå programmet från en annan dator eller mobilen: det svarar nu på hela det
+  lokala nätverket. Adressen står i det svarta fönstret när det startar
+  ("På nätverket: http://..."). Windows frågar en gång om brandväggen - svara ja
+  för privata nätverk. Vill du ha det bara på den här datorn, välj "Begränsa
+  till den här datorn" under Inställningar. Lägg aldrig ut det mot internet.
+- Ny knapp under Inställningar: "Ladda ner allt i förväg" hämtar AI-filerna
+  (flera GB) direkt i stället för vid första användningen, så första bilden och
+  första figuren går igång på en gång.
+- Statistiken mäter nu även hur lång tid varje jobb tar och hur mycket
+  grafikminne som används, så att olika grafikkort kan jämföras. Fortfarande
+  bara siffror - aldrig bilder, text eller nycklar.
+- Innehåller allt från 0.8.3: ny ikon och logga (den 3D-utskrivna figuren).
+- Innehåller allt från 0.8.2: text på basen (upphöjd skylt, som på en pokal,
+  med egen kontrastfärg i färgutskrifter).
+- Innehåller allt från 0.8.1: tydligare gränssnitt med ikoner och förklaringar,
+  basplatta väljs med knappar.
+- Innehåller allt från 0.8.0: basen får egen färg i färgutskrifter, och öppen
+  användningsstatistik (syns under Inställningar, stängs av med TELEMETRY=0).

@@ -1,0 +1,16 @@
+Included in the zip
+  uv 0.14.0            MIT or Apache 2.0   https://github.com/astral-sh/uv
+  TripoSR model code   MIT                 app/server/app/local3d/triposr/LICENSE and NOTICE
+  TripoSG model code   MIT                 app/server/app/local3d/triposg/LICENSE and NOTICE
+  DejaVu Sans font     Bitstream Vera +    https://dejavu-fonts.github.io  (app/server/app/data/label.ttf,
+  (Condensed Bold)     DejaVu, free        used for raised base labels; free to use and redistribute)
+Downloaded at first use, from the original sources
+  TripoSR weights      MIT                 https://huggingface.co/stabilityai/TripoSR (includes the
+                                           DINO ViT-B/16 picture encoder, Apache 2.0)
+  TripoSG weights      MIT                 https://huggingface.co/VAST-AI/TripoSG
+  Qwen-Image-2.1-Turbo Qwen Research       https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo
+                       NON-COMMERCIAL ONLY: research and evaluation. Copyright (c) 2026 Hangzhou
+                       Tongyi Laboratory Technology Co., Ltd. Full text: models/Qwen-Image-2.1-Turbo/LICENSE
+  IS-Net weights       Apache 2.0          https://github.com/xuebinqin/DIS (file published by the rembg project)
+  Python and packages  see runtime/env     exact versions and checksums in app/server/uv.lock
+                                           (PyTorch includes Nvidia CUDA libraries under Nvidia's own licence)

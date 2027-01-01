@@ -1,0 +1,100 @@
+[project]
+name = "3d-generator"
+version = "0.9.0"
+description = "Picture to cartoon to printable 3D model"
+requires-python = ">=3.13,<3.15"
+dependencies = [
+    "cryptography>=51.0.1",
+    "fast-simplification>=0.2.0",
+    "fastapi>=0.170.3",
+    "gradio-client>=2.7.2",
+    "httpx>=0.29.0",
+    "lxml>=6.2.1",
+    "manifold3d>=4.0.0",
+    "mapbox-earcut>=2.1.0",
+    "networkx>=3.7",
+    "numpy>=2.6.0",
+    "pillow>=13.0.0",
+    "python-multipart>=0.0.37",
+    "scikit-image>=0.26.0",
+    "scipy>=1.18.1",
+    "trimesh>=5.2.6",
+    "uvicorn>=0.58.0",
+]
+
+[project.optional-dependencies]
+# Only for the portable Windows version; portable/start.py picks one of the two. `gpu` (cu126) also runs on older cards
+# and drivers; `gpu-cu130` is for RTX 50 (Blackwell), which cu126 has no code for. Keep the two lists equal.
+gpu = [
+    "accelerate>=1.16.0",
+    "diffusers>=0.44.0",
+    "einops>=0.8.0",
+    "huggingface-hub>=1.0.0",
+    "onnxruntime>=1.32.0",
+    "torch>=2.14.1,<2.15",
+    "torchvision>=0.29.1",
+    "transformers>=5.27.1",
+]
+gpu-cu130 = [
+    "accelerate>=1.16.0",
+    "diffusers>=0.44.0",
+    "einops>=0.8.0",
+    "huggingface-hub>=1.0.0",
+    "onnxruntime>=1.32.0",
+    "torch>=2.14.1,<2.15",
+    "torchvision>=0.29.1",
+    "transformers>=5.27.1",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux'", "sys_platform == 'win32'"]
+conflicts = [[{ extra = "gpu" }, { extra = "gpu-cu130" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu126", marker = "sys_platform == 'win32'", extra = "gpu" },
+    { index = "pytorch-cu130", marker = "sys_platform == 'win32'", extra = "gpu-cu130" },
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
+]
+torchvision = [
+    { index = "pytorch-cu126", marker = "sys_platform == 'win32'", extra = "gpu" },
+    { index = "pytorch-cu130", marker = "sys_platform == 'win32'", extra = "gpu-cu130" },
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["app/local3d/triposg"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-xdist>=3.9.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC", "PT"]
+ignore = ["E501", "ASYNC240"]  # small local file reads are fine on the event loop
